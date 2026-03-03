@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sairul Contraction and Transmission Line | 400kV & 765kV EPC Contractor</title>
+<meta name="description" content="Government Approved EPC Contractor specializing in 400kV and 765kV Transmission Line Projects across India. Experts in Tower Erection and EPC Execution.">
+
+<!-- Leaflet Map -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<!-- CountUp for KPI -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/countup.js/2.2.0/countUp.min.js"></script>
+
+<!-- Chart.js for KPI Chart -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Three.js for 3D tower -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style>
+body{margin:0;font-family:Arial;background:#f4f6f9;color:#222;transition:.3s}
+.dark{background:#0e1a2b;color:#fff}
+header{background:#0b2545;color:#fff;padding:10px 6%;position:sticky;top:0;z-index:1000;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0;font-size:18px}
+nav a{color:#fff;margin:0 10px;text-decoration:none;font-size:14px}
+section{padding:60px 6%}
+.hero{background:#1b3c73;color:#fff;text-align:center;padding:100px 20px}
+.btn{background:#00aaff;padding:10px 20px;color:#fff;text-decoration:none;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fff;padding:20px;box-shadow:0 4px 10px rgba(0,0,0,.1);border-radius:6px;text-align:center}
+.dark .card{background:#1c2b3d}
+#map{height:450px;border-radius:8px}
+footer{background:#0b2545;color:#fff;text-align:center;padding:20px}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #ccc;padding:10px;text-align:center}
+th{background:#1b3c73;color:#fff}
+input,textarea{width:100%;padding:10px;margin:5px 0}
+button{padding:10px;background:#1b3c73;color:#fff;border:none;border-radius:4px;cursor:pointer}
+#towerCanvas{display:block;margin:20px auto}
+.kpi-counter{font-size:32px;font-weight:bold;color:#1b3c73}
+.pulse-marker{width:16px;height:16px;background:#ff0000;border-radius:50%;opacity:0.8;animation:pulse 1.5s infinite;}
+@keyframes pulse{
+0%{transform:scale(0.7);opacity:0.5;}
+50%{transform:scale(1.3);opacity:1;}
+100%{transform:scale(0.7);opacity:0.5;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Sairul Contraction and Transmission Line</h2>
+<nav>
+<a href="#about">About</a>
+<a href="#special">Specialization</a>
+<a href="#kpi">KPI</a>
+<a href="#mapSection">Projects Map</a>
+<a href="#tenders">Tenders</a>
+<a href="#login">Client Login</a>
+<a href="#contact">Contact</a>
+<button onclick="document.body.classList.toggle('dark')">🌙</button>
+</nav>
+</header>
+
+<section class="hero">
+<h1>400kV & 765kV Transmission Line EPC Experts</h1>
+<p>Engineering • Procurement • Construction • Maintenance</p>
+<a href="#" class="btn">Download Company Profile</a>
+<canvas id="towerCanvas" width="300" height="300"></canvas>
+</section>
+
+<section id="about">
+<h2>About Company</h2>
+<p>Government approved EPC contractor delivering high voltage transmission projects across Indian markets with strict safety and quality standards.</p>
+</section>
+
+<section id="special">
+<h2>Specialization</h2>
+<div class="grid">
+<div class="card"><h3>400kV Transmission</h3><p>Turnkey EPC solutions including tower erection and stringing.</p></div>
+<div class="card"><h3>765kV Transmission</h3><p>Ultra High Voltage execution with advanced safety protocols.</p></div>
+</div>
+</section>
+
+<section id="kpi">
+<h2>Corporate KPI Dashboard</h2>
+<div class="grid">
+<div class="card">
+<div id="projects" class="kpi-counter">10+</div>
+<p>Projects Completed</p>
+</div>
+<div class="card">
+<div id="km" class="kpi-counter">1000+</div>
+<p>KM Line Completed</p>
+</div>
+<div class="card">
+<div id="workforce" class="kpi-counter">150+</div>
+<p>Workforce</p>
+</div>
+<div class="card">
+<div id="safety" class="kpi-counter">99%</div>
+<p>Safety %</p>
+</div>
+</div>
+
+<!-- KPI Chart -->
+<canvas id="kpiChart" style="margin-top:30px;"></canvas>
+</section>
+
+<section id="mapSection">
+<h2>Live Project Map – Rajasthan Focus</h2>
+<div id="map"></div>
+</section>
+
+<section id="tenders">
+<h2>Active Tenders</h2>
+<table>
+<tr>
+<th>Tender ID</th>
+<th>Project Description</th>
+<th>Location</th>
+<th>Last Date</th>
+</tr>
+<tr>
+<td>STI-765-RJ-01</td>
+<td>765kV Transmission Line Construction</td>
+<td>Beawar, Rajasthan</td>
+<td>30-04-2026</td>
+</tr>
+<tr>
+<td>STI-400-RJ-02</td>
+<td>400kV Substation & Line Work</td>
+<td>Bikaner, Rajasthan</td>
+<td>15-05-2026</td>
+</tr>
+</table>
+</section>
+
+<section id="login">
+<h2>Client Login</h2>
+<input type="text" placeholder="Username">
+<input type="password" placeholder="Password">
+<button id="loginBtn">Login</button>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<form id="contactForm">
+<input type="text" placeholder="Name" required>
+<input type="email" placeholder="Email" required>
+<textarea placeholder="Message"></textarea>
+<button type="submit">Submit</button>
+</form>
+</section>
+
+<footer>
+© 2026 Sairul Contraction and Transmission Line | All Rights Reserved
+</footer>
+
+<script>
+// KPI Animated Counters + Chart
+function animateCounters(){
+const options={duration:2,separator:','};
+new CountUp('projects',150,options).start();
+new CountUp('km',980,options).start();
+new CountUp('workforce',320,options).start();
+new CountUp('safety',99,options).start();
+
+// Chart
+const ctx=document.getElementById('kpiChart').getContext('2d');
+new Chart(ctx,{
+type:'bar',
+data:{
+labels:['Projects','KM Completed','Workforce','Safety %'],
+datasets:[{
+label:'KPI Stats',
+data:[150,980,320,99],
+backgroundColor:['#1b3c73','#00aaff','#2ecc71','#f39c12']
+}]
+},
+options:{
+responsive:true,
+plugins:{legend:{display:false}},
+scales:{y:{beginAtZero:true}}
+}
+});
+}
+window.addEventListener('scroll',()=>{
+if(document.getElementById('kpi').getBoundingClientRect().top < window.innerHeight){
+animateCounters();
+}
+},{once:true});
+
+// Contact Form Work In Progress
+document.getElementById('contactForm').addEventListener('submit',function(e){
+e.preventDefault();
+alert('Work in progress: Contact form submission will be live soon!');
+});
+
+// Login Button Work In Progress
+document.getElementById('loginBtn').addEventListener('click',function(e){
+e.preventDefault();
+alert('Work in progress: Secure login system coming soon!');
+});
+
+// Initialize Map
+var map=L.map('map').setView([26.9124, 75.7873],7);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+// Rajasthan GeoJSON (simplified)
+var rajasthanGeojson={
+"type":"Feature",
+"geometry":{
+"type":"Polygon",
+"coordinates":[[
+[78.0,30.0],[78.0,24.5],[72.5,24.5],[72.5,30.0],[78.0,30.0]
+]]
+}
+};
+L.geoJSON(rajasthanGeojson,{color:'#d40000',fillColor:'#ff4d4d',fillOpacity:0.3}).addTo(map);
+
+// Pulse tender markers
+function addPulseMarker(lat,lng,popup){
+var el=document.createElement('div');
+el.className='pulse-marker';
+return L.marker([lat,lng],{icon:L.divIcon({className:'',html:el.outerHTML,iconSize:[16,16]})})
+.addTo(map).bindPopup(popup);
+}
+addPulseMarker(26.1012,74.3203,"765kV Transmission Project - Beawar, Rajasthan");
+addPulseMarker(28.0229,73.3119,"400kV Substation Project - Bikaner, Rajasthan");
+
+// 3D Tower Animation
+var scene=new THREE.Scene();
+var camera=new THREE.PerspectiveCamera(75,1,0.1,1000);
+var renderer=new THREE.WebGLRenderer({canvas:document.getElementById('towerCanvas'),alpha:true});
+renderer.setSize(300,300);
+var geometry=new THREE.ConeGeometry(1,4,4);
+var material=new THREE.MeshBasicMaterial({color:0x00aaff,wireframe:true});
+var tower=new THREE.Mesh(geometry,material);
+scene.add(tower);
+camera.position.z=5;
+function animate(){
+requestAnimationFrame(animate);
+tower.rotation.y+=0.01;
+renderer.render(scene,camera);
+}
+animate();
+</script>
+
+</body>
+</html>
